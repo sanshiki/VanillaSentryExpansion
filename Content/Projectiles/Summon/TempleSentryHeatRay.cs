@@ -49,6 +49,13 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
         public override void OnSpawn(IEntitySource source)
         {
             start = Projectile.Center;
+            // 同步起点到客机：仅主机/服设置 ai，绘制时所有端用 ai 中的起点，否则客机 start 未同步看不到激光
+            if (Main.myPlayer == Projectile.owner || Main.netMode == NetmodeID.Server)
+            {
+                Projectile.ai[0] = start.X;
+                Projectile.ai[1] = start.Y;
+                Projectile.ai[2] = 1f; // 标记“起点已写入 ai[0],ai[1]”
+            }
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -153,10 +160,13 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
 
         public override bool PreDraw(ref Color lightColor)
         {
+            Vector2 startPos = Projectile.ai[2] == 1f
+                ? new Vector2(Projectile.ai[0], Projectile.ai[1])
+                : start;
             float LaserMaxLength = Projectile.velocity.Length() * 50f;
             Vector2 end = GetLaserEndOnTileCollision(Projectile.Center, Projectile.velocity, LaserMaxLength);
             float width = 12f;
-            DrawLaserVertices(start, end, width, Color.Yellow, ModGlobal.MOD_TEXTURE_PATH + "Vertexes/LaserVertex");
+            DrawLaserVertices(startPos, end, width, Color.Yellow, ModGlobal.MOD_TEXTURE_PATH + "Vertexes/LaserVertex");
             return false;
         }
 

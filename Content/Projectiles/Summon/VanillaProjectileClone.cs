@@ -233,6 +233,7 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 20;
             Projectile.tileCollide = true;
+            Projectile.light = 1f;
         }
     }
 
