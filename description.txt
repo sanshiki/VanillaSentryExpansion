@@ -18,3 +18,7 @@ Other: Summon fatigue (damage reduction when summoning many sentries/minions), l
 
 注：本模组已对多人模式进行初步适配，目前建议单人模式下游玩。
 Note: This mod has initial multiplayer support; single-player is currently recommended.
+
+更新日志：
+ - 0.1.3
+   - 修复了连续使用令旗召回哨兵会导致哨兵碰撞属性被覆盖的问题
