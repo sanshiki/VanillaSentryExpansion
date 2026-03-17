@@ -507,6 +507,11 @@ Items: {
 			'''
 		DisplayName: 歼敌战士披肩
 	}
+
+	ChessSentryKingStaff: {
+		// DisplayName: Chess Sentry King Staff
+		// Tooltip: ""
+	}
 }
 
 Projectiles: {
@@ -588,6 +593,7 @@ Projectiles: {
 	GiantLeavesOfPlanteraBullet2.DisplayName: 绽放彼岸毒种子
 	HellFlagAnchor.DisplayName: 炼狱战旌锚点
 	GiantLeavesOfPlanteraAnchor.DisplayName: 绽放彼岸锚点
+	// ChessSentryKing.DisplayName: Chess Sentry King
 }
 
 NPCs: {

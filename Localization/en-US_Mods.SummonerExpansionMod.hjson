@@ -492,6 +492,11 @@ Items: {
 			'''
 		DisplayName: Enemy Eradicator Cloak
 	}
+
+	ChessSentryKingStaff: {
+		DisplayName: Chess Sentry King Staff
+		Tooltip: ""
+	}
 }
 
 Projectiles: {
@@ -573,6 +578,7 @@ Projectiles: {
 	GiantLeavesOfPlanteraBullet2.DisplayName: Far Beyond Bloom Poison Seed
 	HellFlagAnchor.DisplayName: Infernal Warbanner Anchor
 	GiantLeavesOfPlanteraAnchor.DisplayName: Far Beyond Bloom Anchor
+	ChessSentryKing.DisplayName: Chess Sentry King
 }
 
 NPCs: {
