@@ -69,11 +69,13 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
             }
 
             RecallSentryGlobal recallGlobal = sentry.GetGlobalProjectile<RecallSentryGlobal>();
+            bool wasAlreadyRecalling = recallGlobal.RecallActive;
             recallGlobal.RecallActive = true;
             recallGlobal.RecallCompleted = false;
             recallGlobal.AnchorSpawned = false;
             recallGlobal.AnchorReference.Clear();
-            recallGlobal.OriginalTileCollide = sentry.tileCollide;
+            if (!wasAlreadyRecalling)
+                recallGlobal.OriginalTileCollide = sentry.tileCollide;
             recallGlobal.DisableTileCollideWhileRecalling = command.DisableTileCollideWhileRecalling;
             recallGlobal.UseAnchorRecall = command.UseAnchorRecall;
             recallGlobal.AnchorProjectileType = command.AnchorProjectileType;
