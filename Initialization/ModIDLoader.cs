@@ -36,6 +36,9 @@ namespace SummonerExpansionMod.Initialization
 			ModProjectileID.TempleSentry = ModContent.ProjectileType<TempleSentry>();
 			ModProjectileID.MothronQueenTurret = ModContent.ProjectileType<MothronQueenTurret>();
 			// sentry projectiles
+			ModProjectileID.ChessSentryRippleProjectile = ModContent.ProjectileType<ChessSentryRippleProjectile>();
+			ModProjectileID.ChessSentryChain = ModContent.ProjectileType<ChessSentryChain>();
+			ModProjectileID.ChessSentryKing = ModContent.ProjectileType<ChessSentryKing>();
 			ModProjectileID.BunnySentryBullet = ModContent.ProjectileType<BunnySentryBullet>();
 			ModProjectileID.AntlionSentryBullet = ModContent.ProjectileType<AntlionSentryBullet>();
 			ModProjectileID.TowerOfDryadsBlessingProjectile = ModContent.ProjectileType<TowerOfDryadsBlessingProjectile>();

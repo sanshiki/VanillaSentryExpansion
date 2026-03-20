@@ -18,6 +18,9 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
         public static int MothronQueenTurret;
 
         // sentry projectiles
+        public static int ChessSentryRippleProjectile;
+        public static int ChessSentryChain;
+        public static int ChessSentryKing;
         public static int BunnySentryBullet;
         public static int AntlionSentryBullet;
         public static int TowerOfDryadsBlessingProjectile;

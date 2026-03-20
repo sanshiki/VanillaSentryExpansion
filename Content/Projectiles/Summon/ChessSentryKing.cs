@@ -17,16 +17,14 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
     /// <summary>
     /// 象棋哨兵·王。核心枢纽，不造成伤害，后续将连接全场其他棋子并控制移动。
     /// </summary>
-    public class ChessSentryKing : ModProjectile
+    public class ChessSentryKing : ChessSentryAbstract
     {
-        /* ------------------ constants ------------------ */
-        public const float Gravity = 0.6f;
-        public const float MaxGravity = 20f;
         public override string Texture => ModGlobal.MOD_TEXTURE_PATH + "Projectiles/ChessSentryKing";
 
         /* ------------------ variables ------------------ */
-        private Vector2 FakeOnGroundPos;
-        private bool FakeOnGround;
+        private ProjectileReference ChessboardEffProjRef;
+
+        public override ChessPieceKind Kind => ChessPieceKind.King;
 
         public override void SetStaticDefaults()
         {
@@ -35,46 +33,30 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
             Main.projFrames[Projectile.type] = 1;
         }
 
-        public override void SetDefaults()
+        protected override void OnFirstLand()
         {
-            Projectile.width = 38;
-            Projectile.height = 72;
-            Projectile.friendly = false;
-            Projectile.ignoreWater = true;
-            Projectile.tileCollide = false;
-            Projectile.penetrate = -1;
-            Projectile.sentry = true;
-            Projectile.aiStyle = -1;
-            Projectile.timeLeft = Projectile.SentryLifeTime;
-            Projectile.DamageType = DamageClass.Summon;
-            Projectile.netImportant = true;
+            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+            Projectile chessboardEffProj = Projectile.NewProjectileDirect(
+                Projectile.GetSource_FromAI(),
+                Projectile.Center + new Vector2(0, Projectile.height / 2),
+                Vector2.Zero,
+                ModProjectileID.ChessSentryRippleProjectile,
+                0,
+                0,
+                Projectile.owner
+            );
+            ChessboardEffProjRef.Set(chessboardEffProj);
         }
 
-        public override void OnSpawn(IEntitySource source)
+        protected override void UpdatePieceAI()
         {
-            FakeOnGroundPos = Projectile.Center + new Vector2(0, Projectile.height);
-            FakeOnGround = false;
-        }
-
-
-        public override void AI()
-        {
-            // 重力落地
-            Projectile.velocity.Y += Gravity;
-            if (Projectile.velocity.Y > MaxGravity)
-                Projectile.velocity.Y = MaxGravity;
-            if(Projectile.Center.Y > FakeOnGroundPos.Y)
+            // TODO: 收集同 owner 的象棋哨兵、绘制锁链、控制其他棋子移动等（逻辑分散在各棋子AI里，这里主要负责“指令来源+表现”）
+            Projectile chessboardEffProj = ChessboardEffProjRef.Get();
+            if (chessboardEffProj != null)
             {
-                Projectile.velocity.Y = 0f;
-                if(!FakeOnGround)
-                {
-                    FakeOnGround = true;
-                    Projectile.netUpdate = true;
-                    SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-                }
+                // 保持特效跟随；如果需要可在这里同步位置/缩放
+                chessboardEffProj.Center = Projectile.Center + new Vector2(0, Projectile.height / 2);
             }
-
-            // TODO: 收集同 owner 的象棋哨兵、绘制锁链、控制其他棋子移动等
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
@@ -82,6 +64,16 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
             if(Projectile.velocity.X != 0f) Projectile.netUpdate = true;
             Projectile.velocity.X = 0f;
             return false;
+        }
+
+        public override void Kill(int timeLeft)
+        {
+            Projectile ChessboardEffProj = ChessboardEffProjRef.Get();
+            if(ChessboardEffProj != null)
+            {
+                ChessboardEffProj.timeLeft = 0;
+            }
+            ChessboardEffProjRef.Clear();
         }
     }
 }

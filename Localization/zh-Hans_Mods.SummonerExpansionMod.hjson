@@ -512,6 +512,21 @@ Items: {
 		// DisplayName: Chess Sentry King Staff
 		// Tooltip: ""
 	}
+
+	ExampleDye: {
+		// Tooltip: ""
+		// DisplayName: Example Dye
+	}
+
+	RippleMaskTest: {
+		// Tooltip: ""
+		// DisplayName: Ripple Mask Test
+	}
+
+	ChessSentryChainStaff: {
+		// Tooltip: ""
+		// DisplayName: Chess Sentry Chain Staff
+	}
 }
 
 Projectiles: {
@@ -594,6 +609,9 @@ Projectiles: {
 	HellFlagAnchor.DisplayName: 炼狱战旌锚点
 	GiantLeavesOfPlanteraAnchor.DisplayName: 绽放彼岸锚点
 	// ChessSentryKing.DisplayName: Chess Sentry King
+	// ChessSentryRippleProjectile.DisplayName: Chess Sentry Ripple Projectile
+	// ChessSentryChain.DisplayName: Chess Sentry Chain
+	// ChessSentryPawn.DisplayName: Chess Sentry Pawn
 }
 
 NPCs: {

@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using System;
 
 using SummonerExpansionMod.Content.Projectiles.Summon;
 using SummonerExpansionMod.Initialization;
@@ -16,6 +17,13 @@ namespace SummonerExpansionMod.Content.Items.Weapons.Summon
     public class ChessSentryKingStaff : ModItem
     {
         public override string Texture => ModGlobal.MOD_TEXTURE_PATH + "Items/DummyStaff";
+
+        private static float SnapXToSlotGrid(float worldX, int slotSize)
+        {
+            double x = worldX;
+            double step = slotSize;
+            return (float)(Math.Round(x / step + 1e-9) * step);
+        }
 
         public override void SetStaticDefaults()
         {
@@ -46,11 +54,23 @@ namespace SummonerExpansionMod.Content.Items.Weapons.Summon
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             position = Main.MouseWorld;
+            position.X = SnapXToSlotGrid(position.X, ChessSentryKing.SLOT_SIZE);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            var projectile = Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, Main.myPlayer);
+            int existingCount = 0;
+            if (ChessSentryManager.Groups.TryGetValue(player.whoAmI, out var group))
+            {
+                existingCount = group.SentryRefs.Count;
+            }
+
+            // 第一个召唤永远是 King；后续都是 Pawn。
+            int spawnType = existingCount == 0
+                ? ModContent.ProjectileType<ChessSentryKing>()
+                : ModContent.ProjectileType<ChessSentryPawn>();
+
+            var projectile = Projectile.NewProjectileDirect(source, position, velocity, spawnType, damage, knockback, player.whoAmI);
             projectile.originalDamage = Item.damage;
             player.UpdateMaxTurrets();
             return false;
