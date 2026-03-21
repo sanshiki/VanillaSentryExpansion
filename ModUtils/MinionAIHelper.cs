@@ -1085,6 +1085,8 @@ namespace SummonerExpansionMod.ModUtils
 		/// </summary>
 		public static bool DoHarmToSelf(Player player, Projectile projectile, int damage, float knockback, int armorPenetration=9999, bool requireIntersection=true)
 		{
+			var config = ModContent.GetInstance<ModConfigManager>();
+			if(!config.EnableSentrySelfDamage) return false;
 			// get accessory level
 			float reduce_level = 0;
 			if(player.GetModPlayer<HD2SentryDmgReductionPlayer>().hasLv1Accessory) reduce_level = 1f;
