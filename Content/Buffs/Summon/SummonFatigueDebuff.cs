@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.Localization;
 
 using SummonerExpansionMod.Content.Projectiles.Summon;
 using SummonerExpansionMod.Initialization;
@@ -30,9 +31,20 @@ namespace SummonerExpansionMod.Content.Buffs.Summon
             Player player = Main.player[Main.myPlayer];
             fatigueLevel = player.GetModPlayer<SummonFatiguePlayer>().fatigueLevel;
             fatigueMultiplier = player.GetModPlayer<SummonFatiguePlayer>().fatigueMultiplier;
-            string FatigueText = fatigueLevel > 0.5f ? "筋疲力竭" : "有些疲惫";
-            string tooltip = "同时召唤了哨兵与仆从使你" + FatigueText + "。\n伤害降低了" + (int)(100f * (1-fatigueMultiplier)) + "%。";
-            tip = tooltip;
+
+            string fatigueKey = fatigueLevel > 0.5f 
+                ? "Mods.SummonerExpansionMod.Buffs.SummonFatigueDebuff.Exhausted"
+                : "Mods.SummonerExpansionMod.Buffs.SummonFatigueDebuff.Tired";
+
+            string fatigueText = Language.GetTextValue(fatigueKey);
+
+            int damageReduction = (int)(100f * (1 - fatigueMultiplier));
+
+            tip = Language.GetTextValue(
+                "Mods.SummonerExpansionMod.Buffs.SummonFatigueDebuff.Description",
+                fatigueText,
+                damageReduction
+            );
         }
     }
 }

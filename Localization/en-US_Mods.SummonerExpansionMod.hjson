@@ -65,8 +65,14 @@ Buffs: {
 	}
 
 	SummonFatigueDebuff: {
+		Exhausted: Exhausted
+		Tired: Fatigued
 		DisplayName: Summon Fatigue
-		Description: Mods.SummonerExpansionMod.Buffs.SummonFatigueDebuff.Description
+		Description:
+			'''
+			Summoning sentries and minions makes you {0}.
+			Damage reduced by {1}%.
+			'''
 	}
 
 	ElectricShock: {
@@ -662,6 +668,20 @@ Configs: {
 		DamageType: {
 			Label: Damage Type
 			Tooltip: ""
+		}
+	}
+
+	ModConfigManager: {
+		EnableSummonFatigue: {
+			Tooltip: When enabled, players will receive a damage reduction debuff while summoning both sentries and minions at the same time
+			Label: Enable Summon Fatigue
+		}
+
+		DisplayName: Mod Configuration
+
+		EnableSentrySelfDamage: {
+			Label: Allow Sentry Self-Damage
+			Tooltip: When enabled, some sentries will deal damage to the player themselves
 		}
 	}
 }

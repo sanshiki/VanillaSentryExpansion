@@ -69,8 +69,14 @@ Buffs: {
 	}
 
 	SummonFatigueDebuff: {
+		Exhausted: 筋疲力竭
+		Tired: 有些疲惫
 		DisplayName: 召唤疲惫
-		// Description: Mods.SummonerExpansionMod.Buffs.SummonFatigueDebuff.Description
+		Description:
+			'''
+			同时召唤了哨兵与仆从使你{0}。
+			伤害降低了{1}%。
+			'''
 	}
 
 	ElectricShock: {
@@ -623,60 +629,74 @@ NPCs: {
 
 Configs: {
 	ProjectileConfig: {
-		DisplayName: Projectile 参数配置
+		// DisplayName: Projectile Parameter Config
 
 		ProjectileSettings: {
-			Label: 弹幕参数表
-			Tooltip: 为每个 ModProjectile 定义配置参数
+			// Label: Projectile Settings Table
+			// Tooltip: Define configuration parameters for each ModProjectile
 		}
 	}
 
 	ProjectileConfigData: {
-		Tooltip: ""
+		// Tooltip: ""
 
 		Width: {
-			Label: 宽度
-			Tooltip: ""
+			// Label: Width
+			// Tooltip: ""
 		}
 
 		Height: {
-			Label: 高度
-			Tooltip: ""
+			// Label: Height
+			// Tooltip: ""
 		}
 
 		AIStyle: {
-			Label: AI 样式
-			Tooltip: ""
+			// Label: AI Style
+			// Tooltip: ""
 		}
 
 		Friendly: {
-			Label: 友好
-			Tooltip: ""
+			// Label: Friendly
+			// Tooltip: ""
 		}
 
 		Hostile: {
-			Label: 敌对
-			Tooltip: ""
+			// Label: Hostile
+			// Tooltip: ""
 		}
 
 		Penetrate: {
-			Label: 穿透次数
-			Tooltip: ""
+			// Label: Penetration Count
+			// Tooltip: ""
 		}
 
 		TimeLeft: {
-			Label: 存活时间
-			Tooltip: ""
+			// Label: Lifetime
+			// Tooltip: ""
 		}
 
 		TileCollide: {
-			Label: 是否碰撞地形
-			Tooltip: ""
+			// Label: Tile Collision
+			// Tooltip: ""
 		}
 
 		DamageType: {
-			Label: 伤害类型
-			Tooltip: ""
+			// Label: Damage Type
+			// Tooltip: ""
+		}
+	}
+
+	ModConfigManager: {
+		EnableSummonFatigue: {
+			Tooltip: 启用后，当玩家同时召唤哨兵和仆从时会获得伤害减少的debuff
+			Label: 启用召唤疲惫
+		}
+
+		DisplayName: 模组参数配置
+
+		EnableSentrySelfDamage: {
+			Label: 允许哨兵自伤
+			Tooltip: 启用后，部分哨兵会对玩家自己造成伤害
 		}
 	}
 }

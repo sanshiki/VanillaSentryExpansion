@@ -54,13 +54,14 @@ namespace SummonerExpansionMod.Content.Players
 
             // Main.NewText("minionCount: " + minionCount + " sentryCount: " + sentryCount + " fatigueLevel: " + fatigueLevel);
 
-            float hardModFactor = Main.hardMode ? 1f : 0.75f;
+            float MinMultiplier = Main.hardMode ? 0.5f : 0.75f;
 
-            fatigueMultiplier = MathHelper.Clamp(1-fatigueLevel*fatigueLevel*1.6f, 0.05f, 0.95f) * hardModFactor;
+            var config = ModContent.GetInstance<ModConfigManager>();
 
-            if(fatigueLevel > 0f)
+            if(fatigueLevel > 0f && config.EnableSummonFatigue)
             {
                 Player.AddBuff(ModContent.BuffType<SummonFatigueDebuff>(), 2);
+                fatigueMultiplier = MathHelper.Clamp(1-fatigueLevel*fatigueLevel*1.1f, MinMultiplier, 0.95f);
             }
         }
 

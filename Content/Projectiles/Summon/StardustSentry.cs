@@ -164,10 +164,14 @@ namespace SummonerExpansionMod.Content.Projectiles.Summon
                     signalProj.velocity = Projectile.velocity;
 
                     signalTimer++;
-                    if (signalTimer >= SIGNAL_TIME && target != null)
+                    if (signalTimer >= SIGNAL_TIME)
                     {
-                        signalTimer = 0;
-                        canShoot = true;
+                        signalTimer = SIGNAL_TIME;
+                        if(target != null)
+                        {
+                            signalTimer = 0;
+                            canShoot = true;
+                        }
                     }
                 }
             }

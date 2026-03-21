@@ -20,5 +20,17 @@ Other: Summon fatigue (damage reduction when summoning many sentries/minions), l
 Note: This mod has initial multiplayer support; single-player is currently recommended.
 
 更新日志：
+ - 0.1.4
+   - 调低了召唤疲惫减伤数值
+   - 修复了召唤疲惫的本地化问题
+   - 添加了召唤疲惫和哨兵自伤的模组开关
  - 0.1.3
    - 修复了连续使用令旗召回哨兵会导致哨兵碰撞属性被覆盖的问题
+
+Changelogs:
+ - 0.1.4
+   - Reduced the damage reduction value of Summon Fatigue
+   - Fixed the localization issue of Summon Fatigue
+   - Added mod toggles for Summon Fatigue and Sentry Self-Damage
+ - 0.1.3
+   - Fixed an issue where coutinuous use of flag would overwrite sentry collision attributes
